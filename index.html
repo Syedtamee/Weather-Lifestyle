@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Life Style</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="weather.css" </head>
+  
+<body>
+  <div class="particles" id="particles"></div>
+  
+  <header>
+    <h1><i class="fas fa-cloud-sun-rain"></i> Weather Life Style</h1>
+    <p class="tagline">Your personal weather companion</p>
+  </header>
+  
+  <div class="container">
+    <div class="card">
+      <div class="search-container">
+        <div class="search-wrapper">
+          <input type="text" id="cityInput" placeholder="Search for a city..." autocomplete="off" />
+          <button class="btn" onclick="getWeather()">
+            <i class="fas fa-search"></i> Search
+          </button>
+        </div>
+        <div id="autocomplete-list"></div>
+      </div>
+      
+      <div class="preferred-city">
+        <p>Preferred City: <span id="preferredCity">None</span></p>
+        <button class="btn btn-secondary" onclick="setPreferredCity()">
+          <i class="fas fa-heart"></i> Set as Preferred
+        </button>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div id="dateTimeDisplay" class="info-box fade-in"></div>
+      <h2><i class="fas fa-cloud-sun"></i> Current Weather</h2>
+      <div id="weatherResult" class="weather-grid"></div>
+      <div id="precautionAdvice" class="fade-in"></div>
+    </div>
+    
+    <div class="card">
+      <h2><i class="fas fa-exclamation-triangle"></i> Weather Alerts</h2>
+      <div id="alertList" class="alert-grid fade-in">
+        <div class="alert-item">
+          <div class="alert-icon"><i class="fas fa-umbrella"></i></div>
+          <div class="alert-content">
+            <div class="alert-title">Rain Alert</div>
+            <div class="alert-desc">No significant rainfall expected in the next 24 hours</div>
+            <div class="alert-date">Updated: Just now</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-icon"><i class="fas fa-bolt"></i></div>
+          <div class="alert-content">
+            <div class="alert-title">Thunderstorm Warning</div>
+            <div class="alert-desc">Low chance of thunderstorms in your area</div>
+            <div class="alert-date">Updated: Today</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-icon"><i class="fas fa-sun severity-medium"></i></div>
+          <div class="alert-content">
+            <div class="alert-title">Heatwave Alert</div>
+            <div class="alert-desc">Moderate temperatures expected, stay hydrated</div>
+            <div class="alert-date">Updated: Today</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-icon"><i class="fas fa-water"></i></div>
+          <div class="alert-content">
+            <div class="alert-title">Flood Alert</div>
+            <div class="alert-desc">No flood warnings currently active</div>
+            <div class="alert-date">Updated: Yesterday</div>
+          </div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-icon"><i class="fas fa-fire"></i></div>
+          <div class="alert-content">
+            <div class="alert-title">Fire Alert</div>
+            <div class="alert-desc">Fire risk is currently low in your region</div>
+            <div class="alert-date">Updated: 2 days ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2><i class="fas fa-newspaper"></i> Weather News</h2>
+      <div class="news-section">
+        <div class="news-card">
+          <h3><i class="fas fa-map-marker-alt"></i> Local Weather News</h3>
+          <ul id="countryNews" class="news-list">
+            <li><a href="#">Loading local news...<span class="news-source"></span></a></li>
+          </ul>
+        </div>
+        <div class="news-card">
+          <h3><i class="fas fa-globe"></i> Global Weather News</h3>
+          <ul id="worldNews" class="news-list">
+            <li><a href="#">Loading global news...<span class="news-source"></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Place this at the end of the body tag -->
+  <script src="weather.js"></script>
+  
+</body>
+
+</html>
